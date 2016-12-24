@@ -1,0 +1,39 @@
+This code was developed as part of a Senior Project in Music Technology (MUMT 502) at McGill University completed by Austin Dunn. The idea behind the project came from a suggestion by project supervisor Prof. Ichiro Fujinaga. The goal of the project is to train a TensorFlow model to analyze an audio clip of a pre-determined set of people talking and to provide statistics on how long each person spoke. My focus was on the debates that took place in 2016 between presidential candidates Hillary Clinton and Donald Trump. Below, I'll comment on my experience developing and training the model, as well as applying it on a longer audio file.
+
+### The data
+
+Much of my decisions regarding data parameters were inspired by a paper on Automatic Tagging Using Deep Convolutional Neural Networks by Keunwoo Choi, Gyorgy Fazekas and Mark Sandler, though two other papers* were also used for reference. In at least two of these papers, spectrogram images are calculated from short segments of audio data (the third paper does not clearly state that it uses spectrogram image data, just that the spectrograms are calculated). These spectrogram images are then passed into neural networks for training and testing. In Choi et al's paper, a frame size and hop size of 256 was used, on clips that totalled 29.1 seconds, or 1,366 frames in length. This implies a sample rate of 12,017.04:
+```
+1,366 frames * frame size 256     = 349,696 samples total
+349,696 samples / 29.1 seconds    = 12,017.04 samples each second
+```
+From here, I thought that I may want a frame size and hop size of which there were a whole number in each second. So in my implementation, I bumped up the sample rate to 12,032 as 12,032 samples / a frame size of 256 = 47 frames per second. I stuck with a matching frame size and hop size of 256 samples (as in the paper), as such values would yield what I believed would be a sufficient amount of training data from relatively short segments of audio. For instance, a single minute of audio data would yield 60*47 = 2,820 spectrograms.
+
+<sub>*Specifically, _Exploring Data Augmentation For Improved Singing Voice Detection With Neural Networks_ by Jan Schlüter and Thomas Grill, and _Temporal Pooling And Multiscale Learning For Automatic Annotation And Ranking Of Music Audio_ by Philippe Hamel, Simon Lemieux, Yoshua Bengio and Douglas Eck</sub>
+
+### Training the net
+
+Initially, I used pylab as an interface to Python library matplotlib to create and save spectrogram images using `specgram()`, then would edit these images using PIL (Python Imaging Library) to get rid of whitespace produced around the image. This approach, however, left me with large images that made for slow training once introduced to my neural net. To solve this issue of speed, I used PIL's `resize()` function to trim the image down to 256 x 256 pixels. Once this was done, training went from taking half a day to within half an hour.
+
+In the aforementioned models, accuracy tests performed on a separate set of testing data would generally yield results within the range of 55% - 70% for a two-class problem (Hillary vs. Donald). To improve upon these scores, Ichiro suggested that I cut out any 'noise' (which, in this case, means any spectrograms calculated from silent portions of the audio recording). To remove silences, I analyzed the debate recording that I was using to generate training and testing data, and found that the frames in which the candidates were saying vowels generally had an average sample value greater than 1000. In light of that, I starting ignoring any frames that had an average sample value of less than 1000. With this change, I suddenly started getting accuracy results north of 90%. A plot of various test details with the accuracy yielded by that test is below. Each test is labelled according to the following scheme: [# samples per class per training loop] / [# training loops] / [# classes] / [amplitude filtered?]
+
+![](https://github.com/austindunn/mumt-502/blob/master/plot-data/graph_12_15_2016.png)
+
+### Analyzing audio
+
+To begin analyzing longer recordings, I used TensorFlow's `Saver` class, which comes with `save()` and `restore()` functions that allow you to save and restore trained models for later use. I would save each model with a config file that stores the necessary tensor sizes, names of the classes and the number of classes. Once the model is restored, it is fed the same types of spectrograms (i.e. same frame size for FFT, same image dimensions) for each frame with an average sample value above the threshold of 1000. 
+
+One thing I had in mind as I was training my model, is that once I was using it to examine longer audio recordings frame-by-frame, I could 'smooth out' any incorrect predictions by analyzing the predictions that fall either before or after. To account for the surrounding predictions, I used a Python's `collections.deque()` class, which behaves like a circular queue - when a new value is introduced and the `deque` is at maximum capacity, the oldest value is popped to make room for the new one. The `deque` is filled with prediction values from the beginning of the recording. The analysis program begins making its final predictions for each frame after the `deque` is half-full (i.e. there is a delay in making predictions), and finishes 10 loops after all predictions have been made. This delay exists so that the analysis program accounts for both past and future predictions, in case of a change of speaker. To make a final prediction, the mode of the predictions `deque` is taken.
+
+From preliminary tests I've done on this system (using a deque size of 20), it works near perfectly in making its predictions (assuming only one person is talking at once - when people talk over each other, accuracy is less reliable). The main problem is that it is quite slow: on my laptop (mid-2012 MacBook Pro, 8GB RAM, original HDD) it takes about 15 minutes to analyze 1 minute of a recording at a sample rate of 12032 and hop size/frame rates of 256 samples.
+
+### Looking forward
+
+This project works well for the specific case I used it for, but there are a number of areas where it could be further improved, some of which I'll list below:
+
+* *Speed*: The training phase, somewhat surprisingly, is the fastest part of the project. The creation and organization of spectrograms, as well as the analysis of longer audio clips, take considerably longer (an hour to a day, depending on the amount of data being processed). This is in large part because of the process of creating and saving spectrogram images, which is done in each of these programs for each analyzed frame.
+* *Using audio data from sources other than the target for training*: In most of my tests, I used a portion of the audio that I would eventually be analyzing (the first 2016 presidential debate) to train the model in the first place. When using other audio (for instance from other interviews with the candidates) to train the model, I found that accuracy took a dive when testing the model on spectrograms created from the debate. Hillary was predicted with typical strong accuracy, but the men (Trump and the moderator, Lester Holt) were predicted poorly. This could be a problem, for instance, in the case that you want to analyze a live stream of audio data. Some possible ways around this issue could be to compile audio data and spectrograms from a variety of sources, or to use a data augmentation approach as done in the paper _Exploring Data Augmentation For Improved Singing Voice Detection With Neural Networks_ by Jan Schlüter and Thomas Grill.
+* *Other statistics*: There is always more information that can be gathered from audio clips. Some other interesting statistics could be...
+ * How many interruptions were there? Who interrupted whom?
+ * How often was there crowd noise? Who received the most crowd noise?
+ * Who spoke faster or louder?

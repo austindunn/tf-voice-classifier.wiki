@@ -43,7 +43,7 @@ If you would like to test a (trained and saved) model on a specific set of test 
 * _data path_: the location of your test data
 * _num test samples_: the number of times you would like the model to make a prediction on a random piece of test data from each class
 
-Each class will be tested separately, and when the program finishes, it will print a confusion dictionary providing more detail on how the model predicted each class.
+Each class will be tested separately, and when the program finishes, it will print scores showing how well the model predicted each class, and a confusion dictionary providing more detail on the specific predictions.
 
 ### Analyzing audio files sequentially
 

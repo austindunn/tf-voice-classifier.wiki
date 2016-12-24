@@ -16,11 +16,11 @@ Create a directory to house all your sound data. In this directory, create immed
 
 Now, you can run the `create_spectrograms.py` script on this data. To do this, you must specify the following:
 
-* _source_ directory containing all your classes and sound data
-* _destination_ directory to house spectrogram data (this directory should be empty)
-* _frame size_ indicating the length of each frame to make a spectrogram of (this will also be used as the hop size)
-* _height/width_ that each spectrogram should be (this is one number, the image will be square)
-* _threshold_ (number) representing the minimum average sample value of a frame to allow it to pass as valid data and made a spectrogram of
+* _source_: directory containing all your classes and sound data
+* _destination_: directory to house spectrogram data (this directory should be empty)
+* _frame size_: indicating the length of each frame to make a spectrogram of (this will also be used as the hop size)
+* _height/width_: that each spectrogram should be (this is one number, the image will be square)
+* _threshold_: (number) representing the minimum average sample value of a frame to allow it to pass as valid data and made a spectrogram of
 
 This information is also detailed at the top of the create_spectrograms.py file.
 

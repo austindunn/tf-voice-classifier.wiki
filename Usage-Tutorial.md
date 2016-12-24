@@ -6,7 +6,9 @@ The process can be broken into three steps:
 2. Train a new TensorFlow model.
 3. Analyze a longer audio file.
 
-Before beginning (or at least before step 2), you must have the TensorFlow library installed. Instructions on how to do that can be found here: https://www.tensorflow.org/get_started/os_setup. Basic usage instructions for each of the programs in this repository can also be found at the top of each script. Now, let's begin.
+Before beginning (or at least before step 2), you must have the TensorFlow library installed. Instructions on how to do that can be found here: https://www.tensorflow.org/get_started/os_setup. 
+
+Basic usage instructions for each of the programs in this repository can also be found at the top of each script. Now, let's begin.
 
 ### Creating data
 
@@ -21,8 +23,6 @@ Now, you can run the `create_spectrograms.py` script on this data. To do this, y
 * _frame size_: indicating the length of each frame to make a spectrogram of (this will also be used as the hop size)
 * _height/width_: that each spectrogram should be (this is one number, the image will be square)
 * _threshold_: (number) representing the minimum average sample value of a frame to allow it to pass as valid data and made a spectrogram of
-
-This information is also detailed at the top of the create_spectrograms.py file.
 
 Once this is complete, you should be able to open up your destination directory and see training/testing directories, each filled with directories for each of your classes, which in turn will contain a large number of spectrogram png files.
 

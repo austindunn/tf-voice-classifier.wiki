@@ -12,7 +12,7 @@ Basic usage instructions for each of the programs in this repository can also be
 
 ### Creating data
 
-To create data, you'll have to start with some clean audio clips of each class you're interested in. If you have a recording that can be split into the kinds of clips you want, find a way to cut up the recording as necessary (Audacity and ffmpeg are your friends). After this, you may want to downsample your audio file to speed things up. I used a sample rate of 12032, but I imagine any sample rate you would like to use would also work.
+To create data, you'll have to start with some clean audio clips of each class you're interested in. If you have a recording that can be split into the kinds of clips you want, find a way to cut up the recording as necessary (Audacity is your friend). After this, you may want to downsample your audio file to speed things up (here I used ffmpeg). I used a sample rate of 12032, but any sample rate you would like to use should also work.
 
 Create a directory to house all your sound data. In this directory, create immediate subdirectories named for each of your classes, and put all audio clips for each class in its corresponding directory.
 
@@ -53,8 +53,8 @@ To do this step, you must have saved a trained model in the Training step so tha
 * _wav path_: The .wav file to analyze. Make sure that this file is sampled at the same rate as the data used in the first step.
 * _frame length_: The length of the frame you used to generate your spectrograms in the first step.
 * _threshold_: (number) representing the minimum average sample value of a frame to allow it to pass as valid data and made a spectrogram of (this must match the threshold specified in the initial spectrogram creation step)
-* _[logging frequency]_: an optional number parameter specifying how often (in seconds) you want to receive updates on the stats gathered so far
+* _[logging frequency]_: an optional number parameter specifying how often (in seconds) you want to receive updates on the stats gathered so far (this requires that your sample rate is divisible by the specified frame length)
 
-The program will log the stats for you every 60 seconds by default, assuming your sample rate is divisible by the specified frame length. It will also log the final stats once the program has finished. Right now, those stats just include information on how long each person talked. Your audio clip must consist only of voices corresponding to one of your classes - any other noise will be interpreted incorrectly, and will clutter the statistics.
+The program will log the stats for you every 60 seconds by default, assuming your sample rate is divisible by the frame length. It will also log the final stats once the program has finished. Right now, those stats just include information on how long each person talked. Your audio clip must consist only of voices corresponding to one of your classes - any other noise will be interpreted incorrectly, and will clutter the statistics.
 
 Enjoy!

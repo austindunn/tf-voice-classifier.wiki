@@ -24,11 +24,11 @@ Now, you can run the `create_spectrograms.py` script on this data. To do this, y
 * _height/width_: that each spectrogram should be (this is one number, the image will be square)
 * _threshold_: (number) representing the minimum average sample value of a frame to allow it to pass as valid data and made a spectrogram of
 
-Once this is complete, you should be able to open up your destination directory and see training/testing directories, each filled with directories for each of your classes, which in turn will contain a large number of spectrogram png files.
+Once this is complete, you should be able to open up your destination directory and see training/testing directories, each filled with directories for each of your classes, which in turn will contain a large number of spectrogram .png files.
 
 ### Training your neural network
 
-The next step is to set up your model and train it. This step will be fairly simple, as all you need to do is call the `train.py` script with the following parameters:
+The next step is to set up your model and train it. This step will be fairly simple, all you need to do is call the `train.py` script with the following parameters:
 
 * _source_: this will be the same directory as that specified as your destination directory in the previous step. It will contain all your spectrogram data for each class.
 * _train loops_: the number of times to run your train loop (up to a point, more train loops is generally better)

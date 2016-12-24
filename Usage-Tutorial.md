@@ -39,9 +39,9 @@ The next step is to set up your model and train it. This step will be fairly sim
 
 If you would like to test a (trained and saved) model on a specific set of test data, you can run the `test_model.py` script, specifying
 
-* the location of your model 
-* the location of your test data
-* the number of times you would like the model to make a prediction on a random piece of test data from each class
+* _model path_: the location of your model 
+* _data path_: the location of your test data
+* _num test samples_: the number of times you would like the model to make a prediction on a random piece of test data from each class
 
 Each class will be tested separately, and when the program finishes, it will print a confusion dictionary providing more detail on how the model predicted each class.
 

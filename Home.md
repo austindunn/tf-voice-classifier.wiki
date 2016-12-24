@@ -2,7 +2,7 @@ Welcome to the tf-voice-classifier wiki!
 
 Please see the Background and Usage Tutorial sections for information on this project.
 
-### [Background](https://github.com/austindunn/mumt-502/wiki/Background)
+### [Background](https://github.com/austindunn/tf-voice-classifier/wiki/Background)
 
 * [The data](https://github.com/austindunn/tf-voice-classifier/wiki/Background#the-data)
 * [Training the net](https://github.com/austindunn/tf-voice-classifier/wiki/Background#training-the-net)

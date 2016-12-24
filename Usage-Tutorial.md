@@ -1,4 +1,4 @@
-Below, the basic workflow for getting from 0 to analyzing sequential audio data will be laid out. If you need more detail on how this all works, please refer to the [Background](https://github.com/austindunn/tf-voice-classifier/wiki/Background) page. 
+Below, the basic workflow for getting from 0 to analyzing sequential audio data will be laid out. If you need more detail on how this all works, please refer to the [Background](https://github.com/austindunn/tf-voice-classifier/wiki/Background) page or to the code itself. 
 
 The process can be broken into three steps:
 

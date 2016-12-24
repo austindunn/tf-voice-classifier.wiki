@@ -10,7 +10,7 @@ Before beginning (or at least before step 2), you must have the TensorFlow libra
 
 ### Creating data
 
-To create data, you'll have to start with some clean audio clips of each class you're interested in. If you have a recording that can be split into the kinds of clips you want, find a way to cut up the recording as necessary (Audacity is your friend). After this, you may want to downsample your audio file to speed things up. I used a sample rate of 12032, but I imagine any sample rate you would like to use would also work.
+To create data, you'll have to start with some clean audio clips of each class you're interested in. If you have a recording that can be split into the kinds of clips you want, find a way to cut up the recording as necessary (Audacity and ffmpeg are your friends). After this, you may want to downsample your audio file to speed things up. I used a sample rate of 12032, but I imagine any sample rate you would like to use would also work.
 
 Create a directory to house all your sound data. In this directory, create immediate subdirectories named for each of your classes, and put all audio clips for each class in its corresponding directory.
 
@@ -35,19 +35,26 @@ The next step is to set up your model and train it. This step will be fairly sim
 * _samples per loop_: this is actually the number of samples per class per loop - the number of spectrograms to pass to the net for each class in each training loop
 * _test loops_: the number of times to run the test loop
 * _test samples_: the number of samples per class per test loop to be examined by the net, once its finished training
-* _save path_: an optional parameter that specifies a file to which you would like to save your trained TensorFlow session to. This function will also create a config file to be used by the classification program.
+* _[save path]_: an optional parameter that specifies a file to which you would like to save your trained TensorFlow session to. This function will also create a config file to be used by the classification program.
 
-If you would like to test a (trained and saved) model on a specific set of test data, you can run the `test_model.py` script, specifying the location of your model, the location of your test data, and the number of times you would like the model to make a prediction on a random piece of test data from each class. Each class will be tested sequentially, and when the program finishes, it will print a confusion dictionary providing more detail on how the model predicted each class.
+If you would like to test a (trained and saved) model on a specific set of test data, you can run the `test_model.py` script, specifying
+
+* the location of your model 
+* the location of your test data
+* the number of times you would like the model to make a prediction on a random piece of test data from each class
+
+Each class will be tested separately, and when the program finishes, it will print a confusion dictionary providing more detail on how the model predicted each class.
 
 ### Analyzing audio files sequentially
 
-To do this step, you must have saved your trained model so that it can be restored. Then, you'll call the `analyzer.py` script with the following parameters:
+To do this step, you must have saved a trained model in the Training step so that it can be restored. You'll then call the `analyzer.py` script with the following parameters:
 
 * _model path_: The path to your trained & saved model
 * _wav path_: The .wav file to analyze. Make sure that this file is sampled at the same rate as the data used in the first step.
 * _frame length_: The length of the frame you used to generate your spectrograms in the first step.
-* _deque size_: This will be the size of the deque that's used to make accurate predictions based on all predictions around a certain frame. For more on this, refer to the bottom of the [Background](https://github.com/austindunn/tf-voice-classifier/wiki/Background) page.
+* _threshold_: (number) representing the minimum average sample value of a frame to allow it to pass as valid data and made a spectrogram of (this must match the threshold specified in the initial spectrogram creation step)
+* _[logging frequency]_: an optional number parameter specifying how often (in seconds) you want to 
 
-The program will log the stats for you every 5 seconds, assuming your sample rate is divisible by the specified frame length. It will also log the final stats once the program has finished. Right now, those stats just include information on how long each person talked. Your audio clip must consist only of voices corresponding to one of your classes - any other noise will be interpreted incorrectly, and will clutter the statistics.
+The program will log the stats for you every 60 seconds by default, assuming your sample rate is divisible by the specified frame length. It will also log the final stats once the program has finished. Right now, those stats just include information on how long each person talked. Your audio clip must consist only of voices corresponding to one of your classes - any other noise will be interpreted incorrectly, and will clutter the statistics.
 
 Enjoy!
